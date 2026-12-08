@@ -1,0 +1,149 @@
+﻿
+@model qrcode1.Models.QRCodeModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>QR Code Generator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+            .input-box:focus {
+                outline: none;
+                border-color: #667eea;
+            }
+
+        .create-btn {
+            width: 100%;
+            padding: 13px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+            .create-btn:hover {
+                background: #764ba2;
+            }
+
+        .qr-section {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f7f7f7;
+            border-radius: 10px;
+        }
+
+            .qr-section h3 {
+                margin-bottom: 15px;
+                color: #333;
+            }
+
+            .qr-section img {
+                width: 220px;
+                height: 220px;
+            }
+
+        .validation {
+            color: red;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>QR Code Generator</h2>
+
+        <p>Enter your URL and generate your QR Code</p>
+
+
+        @using (Html.BeginForm("CreateQRCode", "Home", FormMethod.Post))
+        {
+            
+            @Html.DropDownListFor(
+                         model => model.QRCodeType,
+                         new SelectList(new[] { "Text", "URL", "Phone" }),
+                         "Select QR Type",
+                         new { @class = "input-box" }
+                     )
+
+            
+            @Html.TextBoxFor(model => model.QRCodeText,
+                         new { @class = "input-box", placeholder = "Enter text here..." })
+
+            
+            @Html.ValidationMessageFor(model => model.QRCodeText,
+                         "", new { @class = "validation" })
+
+            
+            <button type="submit" class="create-btn">
+                Generate QR Code
+            </button>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.QRImageUrl))
+        {
+            <div class="qr-section">
+
+                <h3>Your QR Code</h3>
+
+                <img src="@Model.QRImageUrl" alt="Generated QR Code" />
+
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>
